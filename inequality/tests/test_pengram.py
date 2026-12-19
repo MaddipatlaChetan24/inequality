@@ -83,6 +83,22 @@ def test_pen_parametrized(sample_df, weight_col):
     plt.close(ax.figure)  # Close the figure to free up resources
 
 
+def test_pen_weighted_does_not_modify_input(sample_df):
+    """pen() must leave the caller's DataFrame untouched."""
+    before = sample_df.copy()
+    ax = pen(sample_df, col="income", x="region", weight="population")
+    pd.testing.assert_frame_equal(sample_df, before)
+    plt.close(ax.figure)
+
+
+def test_pengram_does_not_modify_input(sample_gdf):
+    """pengram() must leave the caller's GeoDataFrame untouched."""
+    before = sample_gdf.copy()
+    ax, inset_ax = pengram(sample_gdf, col="income", name="region")
+    pd.testing.assert_frame_equal(sample_gdf, before)
+    plt.close(ax.figure)
+
+
 # Test pengram function
 
 

@@ -123,8 +123,10 @@ def pen(
             ax.set(xticks=[])
             ax.set(xlabel="")
     else:
-        df["NumBars"] = (
-            (df[weight] / df[weight].sum() * total_bars).apply(math.ceil).astype(int)
+        df = df.assign(
+            NumBars=(df[weight] / df[weight].sum() * total_bars)
+            .apply(math.ceil)
+            .astype(int)
         )
 
         repeated_rows = []
@@ -278,9 +280,11 @@ def pengram(
     inset_ax = inset_axes(ax, width=inset_size, height=inset_size, loc="upper right")
 
     binned = mc.classify(gdf[col], scheme, k=k)
-    gdf["_bin"] = binned.yb
-
-    sgdf = gdf.sort_values(by=col, ascending=True).reset_index(drop=True)
+    sgdf = (
+        gdf.assign(_bin=binned.yb)
+        .sort_values(by=col, ascending=True)
+        .reset_index(drop=True)
+    )
 
     sns.barplot(
         x=sgdf.index, y=col, hue="_bin", data=sgdf, palette="viridis", ax=inset_ax
